@@ -10,15 +10,15 @@ Production-grade multi-agent research pipeline powered by [LangGraph](https://gi
 
 ```
                         ┌─────────────────────────────────────────────┐
-                        │                  LangGraph                   │
-                        │                                              │
+                        │                  LangGraph                  │
+                        │                                             │
   query ──► Planner ───►│─► Researcher  ──► researcher_tools          │
                         │─► Data Analyst──► analyst_tools             │
                         │─► Code Executor─► code_executor_tools       │
-                        │                                              │
-                        │   ⚡ interrupt_before=["synthesizer"]        │
-                        │                                              │
-  approve ─────────────►│─► Synthesizer ──► Critic ──► (loop | END)  │
+                        │                                             │
+                        │   ⚡ interrupt_before=["synthesizer"]       │
+                        │                                             │
+  approve ─────────────►│─► Synthesizer ──► Critic ──► (loop | END)   │
                         └─────────────────────────────────────────────┘
 ```
 
