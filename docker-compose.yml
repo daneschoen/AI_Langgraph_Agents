@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: agentic_ai_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Override specific values for containerised deployment
+      - DEBUG=false
+      - CORS_ORIGINS=["http://localhost:3000","http://localhost:8000"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    volumes:
+      # Mount app directory for hot-reload during local development
+      # Remove this in production
+      - ./app:/app/app:ro
+    labels:
+      - "traefik.enable=false"
+      - "com.datasciencery.service=agentic-ai"
+      - "com.datasciencery.version=0.1.0"
